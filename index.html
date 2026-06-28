@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spindle — Music Player</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="player" role="region" aria-label="Music player">
+
+    <!-- ===== Header ===== -->
+    <header class="player-header">
+      <span class="brand">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        Spindle
+      </span>
+      <span class="brand-tag">now spinning</span>
+    </header>
+
+    <!-- ===== Disc + Track Info ===== -->
+    <section class="stage">
+      <div class="disc-wrap">
+        <div class="disc" id="disc">
+          <img id="cover-art" src="" alt="" class="disc-art" />
+          <div class="disc-center"></div>
+        </div>
+        <div class="tonearm" id="tonearm" aria-hidden="true"></div>
+      </div>
+
+      <div class="track-info">
+        <p class="track-eyebrow" id="track-index">TRACK 01 / 06</p>
+        <h1 class="track-title" id="track-title">—</h1>
+        <p class="track-artist" id="track-artist">—</p>
+
+        <div class="progress-row">
+          <span class="time time-current" id="time-current">0:00</span>
+          <input
+            type="range"
+            id="progress-bar"
+            class="progress-bar"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Seek track position"
+          />
+          <span class="time time-duration" id="time-duration">0:00</span>
+        </div>
+
+        <div class="controls" role="group" aria-label="Playback controls">
+          <button class="btn btn-icon" id="btn-shuffle" aria-label="Toggle shuffle" aria-pressed="false" title="Shuffle">
+            <svg viewBox="0 0 24 24"><path d="M16 3h5v5M21 3l-7.5 7.5M8 21H3v-5M3 21l7.5-7.5M3 3l5.5 5.5M21 21l-5.5-5.5"/></svg>
+          </button>
+
+          <button class="btn btn-icon" id="btn-prev" aria-label="Previous track" title="Previous">
+            <svg viewBox="0 0 24 24"><path d="M19 20 9 12l10-8v16ZM7 19V5"/></svg>
+          </button>
+
+          <button class="btn btn-play" id="btn-play" aria-label="Play" aria-pressed="false" title="Play / Pause">
+            <svg id="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+
+          <button class="btn btn-icon" id="btn-next" aria-label="Next track" title="Next">
+            <svg viewBox="0 0 24 24"><path d="M5 4l10 8-10 8V4ZM17 5v14"/></svg>
+          </button>
+
+          <button class="btn btn-icon" id="btn-repeat" aria-label="Toggle repeat" aria-pressed="false" title="Repeat">
+            <svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+        </div>
+
+        <div class="volume-row">
+          <button class="btn btn-icon btn-mute" id="btn-mute" aria-label="Mute" title="Mute">
+            <svg id="icon-vol-on" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+            <svg id="icon-vol-off" viewBox="0 0 24 24" hidden><path d="M11 5 6 9H2v6h4l5 4V5ZM23 9l-6 6M17 9l6 6"/></svg>
+          </button>
+          <input
+            type="range"
+            id="volume-bar"
+            class="volume-bar"
+            min="0"
+            max="100"
+            value="80"
+            aria-label="Volume"
+          />
+          <span class="autoplay-toggle">
+            <label for="autoplay-check">Autoplay</label>
+            <input type="checkbox" id="autoplay-check" checked />
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Playlist ===== -->
+    <section class="playlist-section">
+      <div class="playlist-head">
+        <h2>Playlist</h2>
+        <span class="playlist-count" id="playlist-count">6 tracks</span>
+      </div>
+      <ul class="playlist" id="playlist"></ul>
+    </section>
+
+  </main>
+
+  <audio id="audio" preload="metadata"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
